@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="hi">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>वायुमंडलीय परिसंचरण तथा मौसम प्रणालियाँ – NCERT Class 11 Notes</title>
+
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #0369a1;
+      --accent: #f59e0b;
+      --light: #f8fafc;
+      --dark: #0f172a;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', 'Noto Sans Devanagari', sans-serif;
+      background: linear-gradient(135deg, #e0e7ff, #f0f9ff, #f8fafc);
+      color: #1e293b;
+    }
+
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 20px;
+      animation: fadeIn 1s ease-in;
+    }
+
+    .header-banner {
+      background: linear-gradient(135deg, #1e3a8a, #0284c7);
+      color: #fff;
+      padding: 28px 20px;
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(30, 58, 138, 0.25);
+      margin-bottom: 30px;
+    }
+
+    .header-banner h1 {
+      margin: 0;
+      color: #fff;
+      font-size: 2rem;
+      letter-spacing: 0.5px;
+    }
+
+    .header-banner small {
+      display: block;
+      margin-top: 8px;
+      font-size: 1rem;
+      color: #fde68a;
+      font-weight: 500;
+    }
+
+    h2 {
+      color: #0f172a;
+      border-left: 6px solid var(--accent);
+      padding-left: 12px;
+      margin-top: 38px;
+      font-size: 1.4rem;
+    }
+
+    h3 {
+      color: var(--primary);
+      margin-top: 0;
+      font-size: 1.15rem;
+    }
+
+    .card {
+      background: #ffffff;
+      padding: 20px 24px;
+      border-radius: 14px;
+      margin: 20px 0;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.07);
+      border-top: 3px solid #e2e8f0;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      animation: slideUp 0.7s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 32px rgba(30, 58, 138, 0.12);
+    }
+
+    .highlight {
+      background: #fef3c7;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 600;
+      color: #92400e;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-right: 6px;
+    }
+
+    ul {
+      padding-left: 22px;
+    }
+
+    li {
+      margin: 9px 0;
+      line-height: 1.65;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+      font-size: 0.95rem;
+      overflow: hidden;
+      border-radius: 10px;
+    }
+
+    th {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 11px 14px;
+      text-align: left;
+    }
+
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .sub-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0284c7;
+      padding: 14px;
+      border-radius: 10px;
+    }
+
+    .quick {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-top: none;
+    }
+
+    .quick h2 {
+      color: #fff;
+      border-left: 6px solid #fde68a;
+      margin-top: 0;
+    }
+
+    .quick .highlight {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fde68a;
+    }
+
+    .footer {
+      text-align: center;
+      margin: 40px 0 10px;
+      font-size: 0.9rem;
+      color: #475569;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* ===== LOCK SYSTEM STYLES (EXACT SAME) ===== */
+    .locked {
+      max-height: 300px;
+      overflow: hidden;
+      position: relative;
+      filter: blur(1.2px);
+    }
+
+    .locked::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 90px;
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0), rgba(2, 6, 23, .85));
+    }
+
+    .unlocked {
+      max-height: none;
+      filter: none;
+    }
+
+    .unlocked::after {
+      display: none;
+    }
+
+    .unlock-btn,
+    .test-btn {
+      display: block;
+      margin: 22px auto;
+      padding: 14px 28px;
+      font-size: 18px;
+      border-radius: 40px;
+      text-align: center;
+      cursor: pointer;
+      border: none;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .unlock-btn {
+      background: linear-gradient(135deg, #38bdf8, #22c55e);
+      color: #000;
+    }
+
+    .test-btn {
+      background: linear-gradient(135deg, #facc15, #22c55e);
+      color: #000;
+      font-weight: 600;
+      display: none;
+      text-decoration: none;
+      max-width: 320px;
+    }
+
+    .form-box {
+      display: none;
+      background: #020617;
+      border: 1px solid #38bdf8;
+      border-radius: 14px;
+      padding: 20px;
+      max-width: 420px;
+      margin: 20px auto;
+    }
+
+    input,
+    select {
+      width: 100%;
+      padding: 12px;
+      margin-top: 10px;
+      background: #020617;
+      border: 1px solid #38bdf8;
+      color: #e5e7eb;
+      border-radius: 8px;
+      box-sizing: border-box;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 15px;
+      padding: 12px;
+      background: #22c55e;
+      border: none;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    #unlockedMsg {
+      display: none;
+      text-align: center;
+      color: #16a34a;
+      font-weight: bold;
+      font-size: 1.1rem;
+    }
+
+    /* Floating Action Buttons */
+    .fab-container {
+      position: fixed;
+      right: 18px;
+      bottom: 90px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      z-index: 9999;
+    }
+
+    .fab-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      border-radius: 50px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #fff;
+      text-decoration: none;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, .25);
+      transition: all .3s ease;
+    }
+
+    .fab-btn:hover {
+      transform: translateX(-6px) scale(1.05);
+    }
+
+    .fab-admin {
+      background: linear-gradient(135deg, #25D366, #16a34a);
+    }
+
+    .fab-group {
+      background: linear-gradient(135deg, #3b82f6, #2563eb);
+    }
+
+    .fab-telegram {
+      background: linear-gradient(135deg, #2AABEE, #229ED9);
+    }
+
+    @media(max-width:600px) {
+      .header-banner h1 {
+        font-size: 1.35rem;
+      }
+
+      .locked {
+        max-height: 220px;
+      }
+
+      .fab-btn span {
+        display: none;
+      }
+
+      .fab-btn {
+        padding: 16px;
+        border-radius: 50%;
+      }
+    }
+
+    /* ===== MOBILE FRIENDLY FIX ===== */
+    @media (max-width: 600px) {
+      body {
+        font-size: 15px;
+        line-height: 1.55;
+      }
+
+      .container {
+        padding: 12px;
+      }
+
+      .card {
+        padding: 15px;
+        margin: 14px 0;
+        border-radius: 12px;
+      }
+
+      h2 {
+        font-size: 1.1rem;
+        margin-top: 28px;
+      }
+
+      h3 {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="header-banner">
+      <h1 id="pageTitle">🌍 वायुमंडलीय परिसंचरण तथा मौसम प्रणालियाँ
+        <small>NCERT कक्षा 11 (भौतिक भूगोल के मूल सिद्धांत) • अध्याय 9 • UPSC / PCS Short Notes</small>
+      </h1>
+    </div>
+
+    <h2>🌡️ 1. वायुमंडलीय दाब (Atmospheric Pressure)</h2>
+
+    <div class="card">
+      <h3>📌 मुख्य अवधारणा एवं मापन</h3>
+      <ul>
+        <li><b>परिभाषा:</b> माध्य समुद्र तल से वायुमंडल की अंतिम सीमा तक एक इकाई क्षेत्रफल के वायु स्तंभ के भार को <span class="highlight">वायुमंडलीय दाब</span> कहते हैं।</li>
+        <li><b>मापन इकाई:</b> <span class="highlight">मिलीबार (mb)</span>। समुद्र तल पर औसत वायुदाब <span class="highlight">1,013.2 मिलीबार</span> होता है।</li>
+        <li><b>मापक यंत्र:</b> पारद वायुदाबमापी (Mercury Barometer) या निर्द्रव बैरोमीटर (Aneroid Barometer)।</li>
+        <li><b>पवन का निर्माण:</b> वायु गर्म होकर फैलती है (न्यून दाब) और ठंडी होकर सिकुड़ती है (अधिक दाब)। क्षैतिज गतिमान वायु को <b>पवन</b> कहते हैं, जो सदैव <span class="highlight">उच्च दाब से निम्न दाब</span> की ओर चलती है।</li>
+      </ul>
+    </div>
+
+    <!-- 🔒 LOCKED CONTENT -->
+    <div id="lockedContent" class="locked">
+
+      <div class="card">
+        <h3>📉 वायुदाब में ऊर्ध्वाधर भिन्नता (Vertical Variation)</h3>
+        <ul>
+          <li>वायुमंडल के निचले भाग में ऊँचाई बढ़ने के साथ वायुदाब तेज़ी से घटता है — औसत ह्रास दर प्रत्येक <span class="highlight">10 मीटर पर 1 मिलीबार</span> है।</li>
+          <li>ऊर्ध्वाधर दाब प्रवणता क्षैतिज दाब प्रवणता से अधिक होती है, परंतु विपरीत दिशा में कार्यरत <span class="highlight">गुरुत्वाकर्षण बल</span> इसे संतुलित कर लेता है, जिससे तीव्र ऊर्ध्वाधर पवनें नहीं चलतीं।</li>
+        </ul>
+        <table>
+          <thead>
+            <tr>
+              <th>स्तर (ऊँचाई)</th>
+              <th>वायुदाब (मिलीबार में)</th>
+              <th>तापमान (°C में)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>समुद्र तल</td>
+              <td>1,013.25 mb</td>
+              <td>15.2 °C</td>
+            </tr>
+            <tr>
+              <td>1 कि.मी.</td>
+              <td>898.76 mb</td>
+              <td>8.7 °C</td>
+            </tr>
+            <tr>
+              <td>5 कि.मी.</td>
+              <td>540.48 mb</td>
+              <td>-17.3 °C</td>
+            </tr>
+            <tr>
+              <td>10 कि.मी.</td>
+              <td>265.00 mb</td>
+              <td>-49.7 °C</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>🗺️ वायुदाब का क्षैतिज एवं विश्व-वितरण (Horizontal & Global Distribution)</h3>
+        <ul>
+          <li><b>समदाब रेखाएँ (Isobars):</b> समुद्र तल से एक समान वायुदाब वाले स्थानों को मिलाने वाली रेखाएँ। तुलना हेतु सभी स्थानों के दाब को समुद्र तल पर घटाया जाता है।</li>
+          <li><b>प्रमुख वैश्विक वायुदाब पेटियाँ (4 मुख्य पेटियाँ):</b>
+            <div class="grid-2">
+              <div class="sub-box">
+                <span class="badge">0° अक्षांश</span> <b>विषुवतीय निम्न अवदाब क्षेत्र (Equatorial Low):</b> अत्यधिक सूर्यातप के कारण हवा गर्म होकर ऊपर उठती है।
+              </div>
+              <div class="sub-box">
+                <span class="badge">30° उ. व द.</span> <b>उपोष्ण उच्च वायुदाब क्षेत्र (Sub-tropical High):</b> ऊपर उठी वायु का ठंडा होकर अवतलन होने से बनता है।
+              </div>
+              <div class="sub-box">
+                <span class="badge">60° उ. व द.</span> <b>अधोध्रुवीय निम्नदाब पेटियाँ (Sub-polar Low):</b> पृथ्वी के घूर्णन एवं वायु के ऊपर उठने से निर्मित।
+              </div>
+              <div class="sub-box">
+                <span class="badge">90° ध्रुव</span> <b>ध्रुवीय उच्च वायुदाब पट्टी (Polar High):</b> अत्यधिक ठंडी व सघन वायु के बैठने से निर्मित।
+              </div>
+            </div>
+          </li>
+          <li><b>पेटियों का विस्थापन:</b> सूर्य की किरणों के साथ उत्तरी गोलार्ध में <span class="highlight">ग्रीष्म ऋतु में उत्तर</span> की ओर तथा <span class="highlight">शीत ऋतु में दक्षिण</span> की ओर खिसकती हैं।</li>
+        </ul>
+      </div>
+
+      <h2>💨 2. पवनों की दिशा व वेग को प्रभावित करने वाले बल</h2>
+
+      <div class="card">
+        <h3>⚙️ तीन मुख्य संयुक्त बल</h3>
+        <ul>
+          <li><b>1. दाब-प्रवणता बल (Pressure Gradient Force):</b> दूरी के संदर्भ में दाब परिवर्तन की दर। यह <span class="highlight">समदाब रेखाओं के समकोण</span> पर कार्य करता है। समदाब रेखाएँ पास-पास होने पर दाब प्रवणता अधिक (तेज़ पवन) और दूर होने पर कम होती है।</li>
+          <li><b>2. घर्षण बल (Frictional Force):</b> धरातलीय विषमताओं से उत्पन्न होता है जो पवन की गति को कम करता है। इसका प्रभाव धरातल से <span class="highlight">1 से 3 कि.मी.</span> ऊँचाई तक रहता है। समुद्र सतह पर घर्षण न्यूनतम होता है।</li>
+          <li><b>3. कोरिऑलिस बल (Coriolis Force):</b> पृथ्वी के अपने अक्ष पर घूर्णन से उत्पन्न (1844 में फ्रांसीसी वैज्ञानिक द्वारा वर्णित)।
+            <ul>
+              <li>उत्तरी गोलार्ध में पवनें अपनी मूल दिशा से <span class="highlight">दाहिनी ओर</span> तथा दक्षिणी गोलार्ध में <span class="highlight">बाईं ओर</span> विक्षेपित होती हैं (फेरल का नियम)।</li>
+              <li>यह अक्षांशों के समानुपाती होता है: <span class="highlight">ध्रुवों पर सर्वाधिक</span> तथा <span class="highlight">विषुवत् वृत्त पर शून्य</span>।</li>
+              <li>विषुवत् वृत्त पर कोरिऑलिस बल शून्य होने के कारण निम्न दाब क्षेत्र भर जाता है, इसलिए <b>विषुवत् वृत्त के निकट उष्णकटिबंधीय चक्रवात नहीं बनते</b>।</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🌪️ भूविक्षेपी पवनें एवं चक्रवाती परिसंचरण</h3>
+        <ul>
+          <li><b>भूविक्षेपी पवनें (Geostrophic Winds):</b> सतह से 2-3 कि.मी. ऊपर घर्षण मुक्त वायुमंडल में जब दाब प्रवणता बल और कोरिऑलिस बल संतुलित हो जाते हैं, तो पवनें <span class="highlight">समदाब रेखाओं के समानांतर</span> बहती हैं।</li>
+          <li><b>वायु गति:</b> निम्न दाब पर वायु <b>अभिसरित (Converge)</b> होकर ऊपर उठती है (बादल व वर्षा), जबकि उच्च दाब पर <b>अवतलित (Subside)</b> होकर धरातल पर <b>अपसरित (Diverge)</b> होती है।</li>
+        </ul>
+        <table>
+          <thead>
+            <tr>
+              <th>दाब प्रणाली</th>
+              <th>केंद्र में दाब</th>
+              <th>उत्तरी गोलार्ध में दिशा</th>
+              <th>दक्षिणी गोलार्ध में दिशा</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>चक्रवात (Cyclone)</b></td>
+              <td>निम्न दाब</td>
+              <td>घड़ी की सुई के विपरीत (Anti-clockwise)</td>
+              <td>घड़ी की सुई के अनुरूप (Clockwise)</td>
+            </tr>
+            <tr>
+              <td><b>प्रतिचक्रवात (Anticyclone)</b></td>
+              <td>उच्च दाब</td>
+              <td>घड़ी की सुई के अनुरूप (Clockwise)</td>
+              <td>घड़ी की सुई के विपरीत (Anti-clockwise)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>🌐 3. वायुमंडल का सामान्य परिसंचरण एवं कोष्ठ (Cells)</h2>
+
+      <div class="card">
+        <h3>🔄 त्रि-कोष्ठीय परिसंचरण मॉडल (Tri-cellular Circulation)</h3>
+        <p>भूमंडलीय पवनों का प्रारूप अक्षांशीय ताप भिन्नता, वायुदाब पेटियों, सूर्य विस्थापन, जल-स्थल वितरण व पृथ्वी के घूर्णन पर निर्भर करता है:</p>
+        <ul>
+          <li><b>1. हेडले कोष्ठ (Hadley Cell):</b> 0° (ITCZ) से गर्म वायु संवहन धाराओं के रूप में <span class="highlight">14 कि.मी.</span> ऊँचाई तक उठती है और 30° उ./द. पर ठंडी होकर बैठती है। धरातल पर ये <b>व्यापारिक पवनों (Trade Winds)</b> के रूप में ITCZ की ओर लौटती हैं।</li>
+          <li><b>2. फैरल कोष्ठ (Ferrel Cell):</b> मध्य अक्षांशों (30° से 60°) में स्थित। धरातल पर उपोष्ण उच्च दाब से अधोध्रुवीय निम्न दाब की ओर <span class="highlight">पछुआ पवनें (Westerlies)</span> चलती हैं।</li>
+          <li><b>3. ध्रुवीय कोष्ठ (Polar Cell):</b> ध्रुवों (90°) से ठंडी व सघन वायु का अवतलन होता है जो 60° की ओर <span class="highlight">ध्रुवीय पूर्वी पवनों</span> के रूप में बहती है।</li>
+          <li><b>ENSO प्रभाव (एल-निनो व दक्षिणी दोलन):</b> मध्य प्रशांत महासागर की गर्म धाराएँ पेरू तट की ठंडी धाराओं का स्थान लेती हैं (<b>एल-निनो</b>)। प्रशांत महासागर व ऑस्ट्रेलिया के बीच वायुदाब परिवर्तन <b>दक्षिणी दोलन</b> कहलाता है। संयुक्त रूप से <span class="highlight">ENSO</span> के प्रबल होने पर पेरू तट पर भारी वर्षा, जबकि भारत व ऑस्ट्रेलिया में अकाल तथा चीन में बाढ़ आती है।</li>
+        </ul>
+      </div>
+
+      <h2>🍃 4. मौसमी एवं स्थानीय पवनें (Seasonal & Local Winds)</h2>
+
+      <div class="card">
+        <h3>🏞️ प्रमुख स्थानीय पवन प्रणालियाँ</h3>
+        <ul>
+          <li><b>मौसमी पवनें:</b> वायुदाब पेटियों के विस्थापन व अत्यधिक तापन से दिशा बदलती हैं — सर्वश्रेष्ठ उदाहरण दक्षिण-पूर्व एशिया में <span class="highlight">मानसून पवनें</span>।</li>
+          <li><b>समुद्र व स्थल समीर (Land & Sea Breeze):</b>
+            <ul>
+              <li><b>समुद्र समीर (दिन में):</b> स्थल शीघ्र गर्म (निम्न दाब) व समुद्र ठंडा (उच्च दाब) → पवनें <span class="highlight">समुद्र से स्थल</span> की ओर।</li>
+              <li><b>स्थल समीर (रात्रि में):</b> स्थल शीघ्र ठंडा (उच्च दाब) → पवनें <span class="highlight">स्थल से समुद्र</span> की ओर।</li>
+            </ul>
+          </li>
+          <li><b>पर्वत व घाटी पवनें (Mountain & Valley Winds):</b>
+            <ul>
+              <li><b>घाटी समीर (दिन में):</b> गर्म पर्वतीय ढालों पर वायु ऊपर उठती है, जिसे भरने के लिए घाटी से हवा ऊपर चलती है।</li>
+              <li><b>पर्वतीय / अवरोही (Katabatic) पवनें (रात्रि में):</b> ठंडी सघन वायु उच्च पठारों व हिम क्षेत्रों से घाटी में नीचे उतरती है।</li>
+              <li><b>शुष्क उष्ण पवनें:</b> पवनविमुख (Leeward) ढालों पर उतरते समय हवा <span class="highlight">रुद्धोष्म (Adiabatic)</span> प्रक्रिया से गर्म होकर तेज़ी से बर्फ पिघलाती है (जैसे चिनूक, फॉन)।</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <h2>☁️ 5. वायुराशियाँ, वाताग्र एवं चक्रवात</h2>
+
+      <div class="card">
+        <h3>🧊 वायुराशियाँ (Air Masses) एवं वाताग्र (Fronts)</h3>
+        <ul>
+          <li><b>वायुराशि:</b> जब वायु किसी समांग विस्तृत क्षेत्र (उद्गम क्षेत्र) पर लंबे समय तक रहकर उसके तापमान व आर्द्रता के गुण धारण कर लेती है।</li>
+          <li><b>5 प्रमुख प्रकार:</b> (i) उष्णकटिबंधीय महासागरीय (<b>mT</b>), (ii) उष्णकटिबंधीय महाद्वीपीय (<b>cT</b>), (iii) ध्रुवीय महासागरीय (<b>mP</b>), (iv) ध्रुवीय महाद्वीपीय (<b>cP</b>), (v) महाद्वीपीय आर्कटिक (<b>cA</b>)।</li>
+          <li><b>वाताग्र (Fronts):</b> दो भिन्न वायुराशियों के मध्य सीमा क्षेत्र (प्रक्रिया: <b>वाताग्र-जनन / Frontogenesis</b>)। ये मुख्यतः <span class="highlight">मध्य अक्षांशों</span> में बनते हैं:
+            <ul>
+              <li><b>शीत वाताग्र (Cold Front):</b> ठंडी व भारी वायु आक्रामक रूप से गर्म वायु को ऊपर धकेलती है (कपासी मेघ बनते हैं)।</li>
+              <li><b>उष्ण वाताग्र (Warm Front):</b> गर्म वायु ठंडी वायु के ऊपर चढ़ती है (स्तरी मेघ व वर्षा)।</li>
+              <li><b>अचर वाताग्र (Stationary Front):</b> जब कोई भी वायु ऊपर नहीं उठती।</li>
+              <li><b>अधिविष्ट वाताग्र (Occluded Front):</b> जब एक वायुराशि पूर्णतः धरातल से ऊपर उठ जाए (शीत वाताग्र द्वारा उष्ण वाताग्र को ढक लेने पर)।</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>🌀 बहिरूष्ण कटिबंधीय बनाम उष्ण कटिबंधीय चक्रवात</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>विशेषता</th>
+              <th>बहिरूष्ण (शीतोष्ण) चक्रवात</th>
+              <th>उष्ण कटिबंधीय चक्रवात</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>उत्पत्ति क्षेत्र</b></td>
+              <td>मध्य व उच्च अक्षांश (ध्रुवीय वाताग्र के सहारे)</td>
+              <td>उष्ण कटिबंधीय महासागर (27°C+ तापमान)</td>
+            </tr>
+            <tr>
+              <td><b>सतह</b></td>
+              <td>जल व स्थल दोनों पर उत्पन्न</td>
+              <td>केवल समुद्रों पर (स्थल पर पहुँचकर नष्ट)</td>
+            </tr>
+            <tr>
+              <td><b>वाताग्र प्रणाली</b></td>
+              <td>स्पष्ट उष्ण व शीत वाताग्र होते हैं</td>
+              <td>वाताग्र अनुपस्थित होते हैं</td>
+            </tr>
+            <tr>
+              <td><b>गति की दिशा</b></td>
+              <td>पश्चिम से पूर्व (पछुआ पवनों के साथ)</td>
+              <td>पूर्व से पश्चिम (व्यापारिक पवनों के साथ)</td>
+            </tr>
+            <tr>
+              <td><b>क्षेत्रफल व वेग</b></td>
+              <td>विस्तृत क्षेत्रफल, कम विनाशकारी</td>
+              <td>सीमित क्षेत्र (600-1200 km), अत्यंत तीव्र वेग (250 km/h तक)</td>
+            </tr>
+          </tbody>
+        </table>
+        <ul>
+          <li><b>उष्ण कटिबंधीय चक्रवात के स्थानीय नाम:</b> हिंद महासागर में <span class="highlight">चक्रवात</span>, अटलांटिक में <span class="highlight">हरीकेन</span>, पश्चिम प्रशांत व दक्षिण चीन सागर में <span class="highlight">टाइफून</span>, पश्चिमी ऑस्ट्रेलिया में <span class="highlight">विली-विलीज</span>।</li>
+          <li><b>अनुकूल दशाएँ:</b> (i) समुद्री सतह का तापमान &gt; 27°C, (ii) कोरिऑलिस बल की उपस्थिति, (iii) ऊर्ध्वाधर पवनों की गति में कम अंतर, (iv) कमजोर निम्न दाब क्षेत्र, (v) ऊपरी अपसरण।</li>
+          <li><b>संरचना:</b>
+            <ul>
+              <li><b>आँख (Eye):</b> केंद्र का शांत क्षेत्र जहाँ पवनों का अवतलन होता है।</li>
+              <li><b>अक्षुभित्ति (Eye Wall):</b> आँख के चारों ओर का क्षेत्र जहाँ वायु का प्रबल आरोहण होता है; यहाँ <span class="highlight">सर्वाधिक पवन वेग (250 कि.मी./घंटा)</span> और मूसलाधार वर्षा होती है।</li>
+              <li><b>लैंडफाल (Landfall):</b> वह स्थान जहाँ चक्रवात तट को पार कर जमीन पर पहुँचता है।</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>⚡ तड़ितझंझा व टोरनेडो (Thunderstorms & Tornadoes)</h3>
+        <ul>
+          <li><b>तड़ितझंझा:</b> उष्ण आर्द्र दिनों में प्रबल संवहन से निर्मित पूर्ण विकसित <span class="highlight">कपासी वर्षी मेघ (Cumulonimbus)</span>, जो गरज व बिजली लाते हैं। अधिक ऊँचाई (शून्य से कम ताप) पर <b>ओलावृष्टि</b> तथा कम आर्द्रता पर <b>धूल भरी आँधियाँ</b> लाते हैं।</li>
+          <li><b>टोरनेडो:</b> भयानक तड़ितझंझा से हाथी की सूंड की तरह सर्पिल अवरोहण करने वाली अत्यंत निम्न दाब की विनाशकारी वायु प्रणाली। सामान्यतः <span class="highlight">मध्य अक्षांशों</span> में उत्पन्न होते हैं। समुद्र पर इन्हें <span class="highlight">जलस्तंभ (Water Spouts)</span> कहते हैं।</li>
+        </ul>
+      </div>
+
+      <div class="card quick">
+        <h2>⚡ QUICK REVISION (परीक्षा के लिए अति महत्वपूर्ण)</h2>
+        <ul>
+          <li>समुद्र तल पर औसत वायुदाब → <span class="highlight">1,013.2 मिलीबार</span> (ह्रास दर: 1 mb / 10 मीटर)</li>
+          <li>कोरिऑलिस बल → ध्रुवों पर सर्वाधिक, <span class="highlight">विषुवत् वृत्त पर शून्य</span> (इसलिए यहाँ चक्रवात नहीं बनते)</li>
+          <li>भूविक्षेपी पवनें → समदाब रेखाओं के <span class="highlight">समानांतर</span> बहती हैं</li>
+          <li>उष्ण कटिबंधीय चक्रवात ऊर्जा स्रोत → <span class="highlight">संघनन की गुप्त ऊष्मा</span> (27°C+ समुद्री जल)</li>
+          <li>चक्रवात का सर्वाधिक विनाशकारी भाग → <span class="highlight">अक्षुभित्ति (Eye Wall)</span></li>
+          <li>समुद्र पर टोरनेडो → <span class="highlight">जलस्तंभ (Water Spouts)</span></li>
+        </ul>
+      </div>
+
+      <div class="footer">
+        📘 NCERT Class 11 Geography (Chapter 9) | Hindi Medium | UPSC & State PCS Exam Ready
+      </div>
+
+    </div>
+
+    <button id="unlockBtn" class="unlock-btn" onclick="openForm()">
+      🔓 Click here to unlock
+    </button>
+
+    <div class="form-box" id="userForm">
+      <input id="name" placeholder="Name">
+      <input id="mobile" placeholder="Mobile">
+      <select id="gender">
+        <option value="">Gender</option>
+        <option>Male</option>
+        <option>Female</option>
+        <option>Other</option>
+      </select>
+      <button class="submit-btn" onclick="submitData()">Unlock Notes</button>
+    </div>
+
+    <p id="unlockedMsg">✅ Notes Unlocked</p>
+
+    <a id="testBtn" class="test-btn" target="_blank">
+      📝 Click here to attend test
+    </a>
+
+    <!-- Floating Buttons -->
+    <div class="fab-container">
+      <a class="fab-btn fab-admin" id="fabAdmin" target="_blank">📞 <span></span></a>
+      <a class="fab-btn fab-group" id="fabGroup" target="_blank">👥 <span></span></a>
+      <a class="fab-btn fab-telegram" id="fabTelegram" target="_blank">✈️ <span></span></a>
+    </div>
+
+    <script src="https://dineshias96.github.io/Lock_Notes_js/C.js"></script>
+</body>
+
+</html>
